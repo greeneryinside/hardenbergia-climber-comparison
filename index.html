@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardenbergia & Flowering Screen Climbers — Sortable Reference</title>
+  <meta name="description" content="A sortable, filterable comparison of Hardenbergia and 15 flowering climbers for privacy screens, fences, trellises and warm-climate gardens.">
+  <style>
+    :root {
+      --ink: #17211b;
+      --muted: #5f6d64;
+      --paper: #f7faf7;
+      --card: #ffffff;
+      --line: #dce6dd;
+      --green: #215c3d;
+      --green-2: #347b55;
+      --pale: #eaf4ec;
+      --amber: #8a5a00;
+      --amber-bg: #fff6df;
+      --red: #8f2d2d;
+      --red-bg: #fff0f0;
+      --shadow: 0 10px 30px rgba(26, 61, 42, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #edf6ef 0, var(--paper) 260px);
+      line-height: 1.55;
+    }
+    a { color: var(--green); text-underline-offset: 3px; }
+    .wrap { width: min(1500px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 54px 0 24px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 10px; border: 1px solid #bcd5c3; border-radius: 999px;
+      background: rgba(255,255,255,.75); color: var(--green); font-size: .78rem;
+      font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1 { max-width: 980px; margin: 16px 0 10px; font-size: clamp(2rem, 5vw, 4.6rem); line-height: 1.02; letter-spacing: -.045em; }
+    .lead { max-width: 900px; color: var(--muted); font-size: 1.08rem; }
+    .meta { margin-top: 18px; color: var(--muted); font-size: .9rem; }
+    .grid { display: grid; gap: 16px; }
+    .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 24px 0 20px; }
+    .stat, .panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+    }
+    .stat { padding: 18px; }
+    .stat strong { display: block; font-size: 1.55rem; color: var(--green); }
+    .stat span { color: var(--muted); font-size: .88rem; }
+    .panel { padding: 22px; margin: 18px 0; }
+    .panel h2 { margin: 0 0 10px; font-size: 1.35rem; }
+    .callout { border-left: 5px solid var(--green-2); background: var(--pale); }
+    .callout ul { margin: 10px 0 0; padding-left: 20px; columns: 2; column-gap: 40px; }
+    .callout li { margin-bottom: 8px; break-inside: avoid; }
+    .toolbar {
+      display: grid; grid-template-columns: 2fr repeat(4, minmax(150px, .8fr)) auto;
+      gap: 10px; align-items: end;
+    }
+    label { display: grid; gap: 5px; font-size: .76rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+    input, select, button {
+      min-height: 43px; border: 1px solid #cbd9ce; border-radius: 10px; background: #fff;
+      color: var(--ink); font: inherit; padding: 9px 11px;
+    }
+    input:focus, select:focus, button:focus { outline: 3px solid rgba(52,123,85,.18); border-color: var(--green-2); }
+    button { cursor: pointer; font-weight: 750; }
+    button:hover { border-color: var(--green-2); background: var(--pale); }
+    .results { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin: 14px 0 10px; color: var(--muted); font-size: .9rem; }
+    .table-shell { overflow: auto; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: var(--shadow); }
+    table { width: 100%; min-width: 1460px; border-collapse: collapse; font-size: .88rem; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid #edf2ed; vertical-align: top; text-align: left; }
+    th {
+      position: sticky; top: 0; z-index: 2; background: #f0f7f1; color: #264333;
+      font-size: .75rem; text-transform: uppercase; letter-spacing: .045em; white-space: nowrap;
+    }
+    th button { min-height: auto; padding: 0; border: 0; background: transparent; color: inherit; text-transform: inherit; letter-spacing: inherit; font-size: inherit; }
+    tbody tr:hover { background: #fbfdfb; }
+    tbody tr.featured { background: #f0f8f1; }
+    .plant { min-width: 190px; }
+    .plant strong { display: block; font-size: .97rem; }
+    .plant em { display: block; color: var(--muted); font-size: .82rem; }
+    .badge { display: inline-block; border-radius: 999px; padding: 3px 8px; font-size: .72rem; font-weight: 800; white-space: nowrap; }
+    .good { color: var(--green); background: var(--pale); }
+    .warn { color: var(--amber); background: var(--amber-bg); }
+    .risk { color: var(--red); background: var(--red-bg); }
+    .score { font-weight: 900; color: var(--green); }
+    .small { color: var(--muted); font-size: .78rem; }
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mini { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .mini h3 { margin: 0 0 8px; font-size: 1rem; }
+    .mini p { margin: 0; color: var(--muted); font-size: .9rem; }
+    details { border-top: 1px solid var(--line); padding: 12px 0; }
+    details:first-of-type { border-top: 0; }
+    summary { cursor: pointer; font-weight: 800; }
+    footer { padding: 28px 0 50px; color: var(--muted); font-size: .84rem; }
+    .hidden { display: none; }
+    @media (max-width: 1050px) {
+      .quick-grid, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar label:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 20px, 1500px); }
+      header { padding-top: 34px; }
+      .quick-grid, .cards, .toolbar { grid-template-columns: 1fr; }
+      .toolbar label:first-child { grid-column: auto; }
+      .callout ul { columns: 1; }
+      .panel { padding: 16px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .toolbar, #resetFilters { display: none !important; }
+      .panel, .stat, .table-shell { box-shadow: none; }
+      .table-shell { overflow: visible; }
+      table { min-width: 0; font-size: 8pt; }
+      th, td { padding: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">Garden Lookup Tool</span>
+      <h1>Hardenbergia & Flowering Screen Climbers</h1>
+      <p class="lead">Compare 16 climbers and scrambling shrubs for fences, trellises, privacy screens and flowering walls. Filter by origin, foliage, support type and frost tolerance, then sort by height, growth speed or screen score.</p>
+      <p class="meta">Hardenbergia baseline data compiled from and expanded on this guide: <a href="https://greeneryinside.com/hardenbergia-hedge/">Hardenbergia hedge care, size and screening guide</a>. Comparative plant specifications are linked to RHS profiles in the table.</p>
+
+      <div class="grid quick-grid" aria-label="Dataset summary">
+        <div class="stat"><strong>16</strong><span>screening climbers compared</span></div>
+        <div class="stat"><strong>6</strong><span>Australian-native options</span></div>
+        <div class="stat"><strong>11</strong><span>evergreen or semi-evergreen</span></div>
+        <div class="stat"><strong>H1b–H6</strong><span>RHS hardiness range represented</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel callout" aria-labelledby="quick-reference">
+      <h2 id="quick-reference">Quick Reference</h2>
+      <ul>
+        <li><strong>Best compact native screen:</strong> Hardenbergia violacea — fast, evergreen and manageable with post-flowering pruning.</li>
+        <li><strong>Best fragrant evergreen:</strong> Trachelospermum jasminoides — dense and hardy, but much larger at maturity.</li>
+        <li><strong>Best warm-climate native wall:</strong> Pandorea jasminoides — glossy evergreen foliage and trumpet flowers.</li>
+        <li><strong>Best cold-tolerant option:</strong> Wisteria sinensis or Campsis radicans — hardy but deciduous and structurally vigorous.</li>
+        <li><strong>Best for partial shade:</strong> Kennedia rubicunda or Hardenbergia violacea.</li>
+        <li><strong>Check local restrictions:</strong> Japanese honeysuckle can be invasive; Wisteria, Campsis and passionflower can also become difficult to contain.</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="selector-title">
+      <h2 id="selector-title">Sortable Climber Selector</h2>
+      <div class="toolbar">
+        <label>Search
+          <input id="search" type="search" placeholder="Plant, flower, use or caution…">
+        </label>
+        <label>Origin
+          <select id="originFilter">
+            <option value="">All origins</option>
+            <option value="Australian native">Australian native</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>Foliage
+          <select id="foliageFilter">
+            <option value="">All foliage</option>
+            <option value="Evergreen">Evergreen</option>
+            <option value="Semi-evergreen">Semi-evergreen</option>
+            <option value="Deciduous">Deciduous</option>
+          </select>
+        </label>
+        <label>Support
+          <select id="supportFilter">
+            <option value="">Any support style</option>
+            <option value="Trellis/wires">Trellis or wires</option>
+            <option value="Sturdy frame">Sturdy frame</option>
+            <option value="Self-clinging">Self-clinging</option>
+          </select>
+        </label>
+        <label>Cold tolerance
+          <select id="hardinessFilter">
+            <option value="">All hardiness</option>
+            <option value="mild">Mild climate only (H1–H3)</option>
+            <option value="hardy">Hardier options (H4–H6)</option>
+          </select>
+        </label>
+        <button id="resetFilters" type="button">Reset</button>
+      </div>
+      <div class="results"><span id="resultCount">16 plants shown</span><span>Click a column heading to sort</span></div>
+
+      <div class="table-shell" role="region" aria-label="Scrollable plant comparison table" tabindex="0">
+        <table id="plantTable">
+          <thead>
+            <tr>
+              <th><button data-sort="name">Plant ↕</button></th>
+              <th><button data-sort="origin">Origin ↕</button></th>
+              <th><button data-sort="foliage">Foliage ↕</button></th>
+              <th><button data-sort="height">Height ↕</button></th>
+              <th>Spread</th>
+              <th><button data-sort="growth">Growth ↕</button></th>
+              <th>Light</th>
+              <th>Water / soil</th>
+              <th><button data-sort="hardiness">Hardiness ↕</button></th>
+              <th>Support</th>
+              <th>Flower season</th>
+              <th>Pruning load</th>
+              <th><button data-sort="score">Screen score ↕</button></th>
+              <th>Best use</th>
+              <th>Caution</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="small">Screen score is an editorial 1–5 suitability rating based on foliage persistence, density, training ease, mature size and maintenance. Height and spread are typical horticultural ranges; actual performance varies with climate, cultivar, pruning and support.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="decision-title">
+      <h2 id="decision-title">Fast Decision Guide</h2>
+      <div class="grid cards">
+        <article class="mini"><h3>Need year-round privacy?</h3><p>Start with Hardenbergia, star jasmine, Pandorea, Hibbertia or Cape honeysuckle. Avoid deciduous Wisteria and Campsis where winter screening matters.</p></article>
+        <article class="mini"><h3>Need a narrow fence screen?</h3><p>Use disciplined twining plants on wires: Hardenbergia, Pandorea jasminoides, Pandorea pandorana or Mandevilla laxa. Keep laterals clipped to the fence plane.</p></article>
+        <article class="mini"><h3>Need maximum flower impact?</h3><p>Bougainvillea, flame vine, passionflower and Campsis give the strongest seasonal display, but generally need more heat, space or control.</p></article>
+        <article class="mini"><h3>Need a native planting?</h3><p>Choose Hardenbergia, Pandorea jasminoides, Pandorea pandorana, Hibbertia scandens or Kennedia rubicunda. Match species to local rainfall and frost exposure.</p></article>
+        <article class="mini"><h3>Need lower maintenance?</h3><p>Hardenbergia, star jasmine and Hibbertia are easier to keep as screens than Wisteria, Campsis, passionflower or Japanese honeysuckle.</p></article>
+        <article class="mini"><h3>Need frost resilience?</h3><p>Star jasmine, Solanum laxum, Japanese honeysuckle, Wisteria and Campsis tolerate colder conditions better than tropical or subtropical climbers.</p></article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="troubleshooting-title">
+      <h2 id="troubleshooting-title">Troubleshooting & FAQ</h2>
+      <details open><summary>Why is my screen leafy at the top but bare at the base?</summary><p>Apical growth has taken over. Fan young stems horizontally, tip-prune after flowering and renew one or two older stems at a time. Horizontal training activates more side shoots and improves density.</p></details>
+      <details><summary>Why is flowering weak?</summary><p>Common causes are insufficient sun, excess nitrogen, pruning at the wrong time or a support that encourages unchecked vertical growth. Check each plant's flower season before pruning.</p></details>
+      <details><summary>Can climbers replace a conventional hedge?</summary><p>Yes, when a permanent fence, trellis or wire framework is available. They create a thinner living screen than shrubs, but most cannot stand upright without support.</p></details>
+      <details><summary>How far apart should Hardenbergia be planted?</summary><p>For a dense trained screen, use roughly 1–1.5 metres between plants, then spread stems across the framework. Adjust spacing for cultivar vigour and how quickly you need coverage.</p></details>
+      <details><summary>What should I check before planting a vigorous climber?</summary><p>Confirm mature size, support strength, access for pruning, drainage, root space and local invasive-species rules. Avoid attaching heavyweight climbers to weak fences, gutters or fragile masonry.</p></details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Reference scope: flowering climbers and scrambling shrubs commonly used as living screens. Always verify local weed declarations, toxicity concerns and climate suitability before planting.</p>
+  </footer>
+
+  <script>
+    const plants = [
+      {
+        name: "Hardenbergia violacea", common: "Happy wanderer / purple coral pea", origin: "Australian native", foliage: "Evergreen",
+        height: 3.5, heightText: "2–5 m trained", spread: "1–3 m", growth: 3, growthText: "Fast", light: "Full sun–part shade",
+        water: "Moderate; drought-tolerant once established; well-drained soil", hardiness: 3, hardinessText: "H3 / mild frost",
+        support: "Trellis/wires", flowers: "Late winter–spring; purple, white or pink", pruning: "Low–moderate; after flowering", score: 5,
+        use: "Compact native fence screen; narrow vertical hedge", caution: "Poor drainage causes yellowing/root stress; needs support",
+        source: "https://www.rhs.org.uk/plants/8260/hardenbergia-violacea/details", featured: true
+      },
+      {
+        name: "Pandorea jasminoides", common: "Bower vine", origin: "Australian native", foliage: "Evergreen",
+        height: 6, heightText: "4–8 m", spread: "1–1.5 m", growth: 3, growthText: "Fast", light: "Full sun",
+        water: "Moist but well-drained; adaptable pH", hardiness: 1.5, hardinessText: "H1c / frost-free",
+        support: "Trellis/wires", flowers: "Spring–summer; white/pink trumpets", pruning: "Moderate; after flowering", score: 4,
+        use: "Narrow flowering screen in warm climates", caution: "Cold-sensitive; shelter from frost",
+        source: "https://www.rhs.org.uk/plants/90149/pandorea-jasminoides/details"
+      },
+      {
+        name: "Pandorea pandorana", common: "Wonga-wonga vine", origin: "Australian native", foliage: "Evergreen",
+        height: 6, heightText: "4–8 m", spread: "1–1.5 m", growth: 3, growthText: "Fast", light: "Full sun",
+        water: "Moist but well-drained; adaptable pH", hardiness: 1.5, hardinessText: "H1c / frost-free",
+        support: "Trellis/wires", flowers: "Winter–spring; cream with purple markings", pruning: "Moderate; after flowering", score: 4,
+        use: "Native winter-flowering wall or fence", caution: "Best in warm, sheltered sites",
+        source: "https://www.rhs.org.uk/plants/12219/pandorea-pandorana/details"
+      },
+      {
+        name: "Hibbertia scandens", common: "Snake vine / guinea flower", origin: "Australian native", foliage: "Evergreen",
+        height: 3.25, heightText: "2.5–4 m", spread: "1.5–2.5 m", growth: 2, growthText: "Moderate", light: "Full sun–part shade",
+        water: "Moist but well-drained to well-drained", hardiness: 1.5, hardinessText: "H1c / frost-free",
+        support: "Trellis/wires", flowers: "Summer; large yellow flowers", pruning: "Low–moderate", score: 4,
+        use: "Warm-climate native screen or sprawling cover", caution: "Slow to ultimate size; cold-sensitive",
+        source: "https://www.rhs.org.uk/plants/48070/hibbertia-scandens/details"
+      },
+      {
+        name: "Kennedia rubicunda", common: "Dusky coral pea", origin: "Australian native", foliage: "Evergreen",
+        height: 3.25, heightText: "2.5–4 m", spread: "1.5–2.5 m", growth: 3, growthText: "Fast", light: "Part shade",
+        water: "Moist but well-drained", hardiness: 1.5, hardinessText: "H1c / frost-free",
+        support: "Trellis/wires", flowers: "Spring–summer; dark red pea flowers", pruning: "Moderate; after flowering", score: 3,
+        use: "Part-shade native cover or informal screen", caution: "Less suitable for exposed cold sites",
+        source: "https://www.rhs.org.uk/plants/56719/kennedia-rubicunda/details"
+      },
+      {
+        name: "Trachelospermum jasminoides", common: "Star jasmine", origin: "Other", foliage: "Evergreen",
+        height: 10, heightText: "8–12 m", spread: "4–8 m", growth: 2, growthText: "Moderate–fast", light: "Full sun–part shade",
+        water: "Fertile, well-drained soil", hardiness: 4, hardinessText: "H4 / about −10 to −5°C",
+        support: "Trellis/wires", flowers: "Mid–late summer; fragrant white", pruning: "Low–moderate; early spring", score: 5,
+        use: "Dense fragrant evergreen screen", caution: "Large ultimate size; needs wires or trellis",
+        source: "https://www.rhs.org.uk/plants/18287/trachelospermum-jasminoides/details"
+      },
+      {
+        name: "Jasminum polyanthum", common: "Pink jasmine", origin: "Other", foliage: "Evergreen",
+        height: 6, heightText: "4–8 m", spread: "1.5–2.5 m", growth: 3, growthText: "Very fast", light: "Full sun–part shade",
+        water: "Well-drained; regular water while growing", hardiness: 2, hardinessText: "H2 / frost-free",
+        support: "Trellis/wires", flowers: "Late spring; highly fragrant white from pink buds", pruning: "Moderate–high; after flowering", score: 3,
+        use: "Fragrant screen in frost-free gardens or conservatories", caution: "Tender; can outgrow small spaces",
+        source: "https://www.rhs.org.uk/plants/9457/jasminum-polyanthum/details"
+      },
+      {
+        name: "Passiflora caerulea", common: "Blue passionflower", origin: "Other", foliage: "Evergreen",
+        height: 10, heightText: "8–12 m", spread: "2.5–4 m", growth: 3, growthText: "Very fast", light: "Full sun–part shade",
+        water: "Moist but well-drained", hardiness: 4, hardinessText: "H4 / about −10 to −5°C",
+        support: "Trellis/wires", flowers: "Summer–autumn; blue-white flowers, orange fruit", pruning: "High; early spring if needed", score: 3,
+        use: "Rapid seasonal cover and ornamental flowers", caution: "Can become a nuisance; control runners and seed",
+        source: "https://www.rhs.org.uk/plants/12356/passiflora-caerulea/details"
+      },
+      {
+        name: "Bougainvillea glabra", common: "Paper flower", origin: "Other", foliage: "Evergreen",
+        height: 6, heightText: "4–8 m", spread: "2.5–4 m", growth: 3, growthText: "Fast", light: "Full sun / bright light",
+        water: "Moist but well-drained; avoid winter wet", hardiness: 1.5, hardinessText: "H1c / frost-free",
+        support: "Sturdy frame", flowers: "Summer–autumn; vivid papery bracts", pruning: "Moderate–high", score: 3,
+        use: "High-impact hot-climate wall or security screen", caution: "Thorns; frost tender; vigorous framework",
+        source: "https://www.rhs.org.uk/plants/91850/bougainvillea-glabra/details"
+      },
+      {
+        name: "Mandevilla laxa", common: "Chilean jasmine", origin: "Other", foliage: "Semi-evergreen",
+        height: 3.25, heightText: "2.5–4 m", spread: "1–1.5 m", growth: 2, growthText: "Moderate", light: "Full sun",
+        water: "Regular water in growth; free-draining compost/soil", hardiness: 2, hardinessText: "H2 / around 1–5°C minimum",
+        support: "Trellis/wires", flowers: "Late summer–early autumn; fragrant white/cream", pruning: "Moderate; late winter", score: 3,
+        use: "Fragrant narrow screen in warm, sheltered sites", caution: "Sap may irritate skin; cold causes leaf drop",
+        source: "https://www.rhs.org.uk/plants/50035/mandevilla-laxa/details"
+      },
+      {
+        name: "Pyrostegia venusta", common: "Flame vine", origin: "Other", foliage: "Evergreen",
+        height: 10, heightText: "8–12 m", spread: "1.5–2.5 m", growth: 3, growthText: "Very fast", light: "Full sun",
+        water: "Moist but well-drained", hardiness: 1, hardinessText: "H1b / heated or tropical",
+        support: "Sturdy frame", flowers: "Winter; dense orange trumpets", pruning: "High; after flowering", score: 3,
+        use: "Large warm-climate fence, pergola or wall", caution: "Very vigorous and frost tender",
+        source: "https://www.rhs.org.uk/plants/14215/pyrostegia-venusta/details"
+      },
+      {
+        name: "Solanum laxum", common: "Potato vine", origin: "Other", foliage: "Semi-evergreen",
+        height: 6, heightText: "4–8 m", spread: "2.5–4 m", growth: 3, growthText: "Fast", light: "Full sun",
+        water: "Moist but well-drained; neutral–alkaline", hardiness: 4, hardinessText: "H4 / about −10 to −5°C",
+        support: "Trellis/wires", flowers: "Late summer–autumn; white or pale blue", pruning: "Moderate; after flowering", score: 3,
+        use: "Fast sunny-wall cover in mild temperate climates", caution: "Nightshade family; support and tie stems regularly",
+        source: "https://www.rhs.org.uk/plants/150759/solanum-laxum/details"
+      },
+      {
+        name: "Tecoma capensis", common: "Cape honeysuckle", origin: "Other", foliage: "Evergreen",
+        height: 3.25, heightText: "2.5–4 m", spread: "1.5–2.5 m", growth: 3, growthText: "Fast", light: "Full sun",
+        water: "Well-drained; drought-tolerant once established", hardiness: 1.5, hardinessText: "H1c / frost-free",
+        support: "Sturdy frame", flowers: "Late summer–autumn; orange-red trumpets", pruning: "Moderate; early spring", score: 4,
+        use: "Dense warm-climate screen or informal hedge", caution: "Scrambling habit; may need tying and containment",
+        source: "https://www.rhs.org.uk/plants/55791/tecoma-capensis/details"
+      },
+      {
+        name: "Campsis radicans", common: "Trumpet vine", origin: "Other", foliage: "Deciduous",
+        height: 10, heightText: "8–12 m", spread: "2.5–4 m", growth: 3, growthText: "Very fast", light: "Full sun",
+        water: "Fertile, moist but well-drained", hardiness: 6, hardinessText: "H6 / about −20 to −15°C",
+        support: "Self-clinging", flowers: "Late summer–autumn; orange-red trumpets", pruning: "High; annual control", score: 2,
+        use: "Large hardy wall where winter privacy is not needed", caution: "Suckers, aerial roots and heavy mature growth",
+        source: "https://www.rhs.org.uk/plants/2993/campsis-radicans/details"
+      },
+      {
+        name: "Wisteria sinensis", common: "Chinese wisteria", origin: "Other", foliage: "Deciduous",
+        height: 10, heightText: "Around 10 m+", spread: "Up to 20 m trained", growth: 3, growthText: "Very vigorous", light: "Full sun–part shade",
+        water: "Fertile, moist but well-drained", hardiness: 6, hardinessText: "H6 / about −20 to −15°C",
+        support: "Sturdy frame", flowers: "Spring–early summer; fragrant violet racemes", pruning: "High; twice yearly", score: 2,
+        use: "Pergola, large wall or architectural feature", caution: "Heavy woody framework; harmful if eaten",
+        source: "https://www.rhs.org.uk/plants/19126/wisteria-sinensis/details"
+      },
+      {
+        name: "Lonicera japonica", common: "Japanese honeysuckle", origin: "Other", foliage: "Semi-evergreen",
+        height: 6, heightText: "4–8 m typical", spread: "1.5–2.5 m typical", growth: 3, growthText: "Very fast", light: "Full sun–part shade",
+        water: "Fertile, moist but well-drained", hardiness: 5, hardinessText: "H5 / about −15 to −10°C",
+        support: "Trellis/wires", flowers: "Summer–autumn; fragrant white to yellow", pruning: "High; regular containment", score: 2,
+        use: "Rapid cover only where legally permitted and controllable", caution: "Invasive in multiple regions; check local rules; fruit not edible",
+        source: "https://www.rhs.org.uk/plants/10480/lonicera-japonica/details"
+      }
+    ];
+
+    const tbody = document.querySelector("#plantTable tbody");
+    const controls = {
+      search: document.querySelector("#search"), origin: document.querySelector("#originFilter"),
+      foliage: document.querySelector("#foliageFilter"), support: document.querySelector("#supportFilter"),
+      hardiness: document.querySelector("#hardinessFilter")
+    };
+    let sortKey = "score";
+    let sortDirection = -1;
+
+    function cautionBadge(text) {
+      const lower = text.toLowerCase();
+      const cls = lower.includes("invasive") || lower.includes("harmful") || lower.includes("thorns") ? "risk" :
+                  lower.includes("vigorous") || lower.includes("frost") || lower.includes("nuisance") ? "warn" : "good";
+      return `<span class="badge ${cls}">${text}</span>`;
+    }
+
+    function render() {
+      const query = controls.search.value.trim().toLowerCase();
+      const filtered = plants.filter(p => {
+        const haystack = Object.values(p).join(" ").toLowerCase();
+        const hardinessMatch = !controls.hardiness.value ||
+          (controls.hardiness.value === "mild" && p.hardiness <= 3) ||
+          (controls.hardiness.value === "hardy" && p.hardiness >= 4);
+        return (!query || haystack.includes(query)) &&
+          (!controls.origin.value || p.origin === controls.origin.value) &&
+          (!controls.foliage.value || p.foliage === controls.foliage.value) &&
+          (!controls.support.value || p.support === controls.support.value) && hardinessMatch;
+      }).sort((a, b) => {
+        const av = a[sortKey], bv = b[sortKey];
+        if (typeof av === "number") return (av - bv) * sortDirection;
+        return String(av).localeCompare(String(bv)) * sortDirection;
+      });
+
+      tbody.innerHTML = filtered.map(p => `
+        <tr class="${p.featured ? "featured" : ""}">
+          <td class="plant"><strong>${p.name}</strong><em>${p.common}</em>${p.featured ? '<span class="badge good">Article subject</span>' : ''}</td>
+          <td>${p.origin === "Australian native" ? '<span class="badge good">Australian native</span>' : 'Other region'}</td>
+          <td>${p.foliage}</td>
+          <td data-value="${p.height}">${p.heightText}</td>
+          <td>${p.spread}</td>
+          <td data-value="${p.growth}">${p.growthText}</td>
+          <td>${p.light}</td>
+          <td>${p.water}</td>
+          <td data-value="${p.hardiness}">${p.hardinessText}</td>
+          <td>${p.support}</td>
+          <td>${p.flowers}</td>
+          <td>${p.pruning}</td>
+          <td data-value="${p.score}"><span class="score">${"★".repeat(p.score)}${"☆".repeat(5-p.score)}</span></td>
+          <td>${p.use}</td>
+          <td>${cautionBadge(p.caution)}</td>
+          <td><a href="${p.source}">RHS profile</a></td>
+        </tr>`).join("");
+      document.querySelector("#resultCount").textContent = `${filtered.length} plant${filtered.length === 1 ? "" : "s"} shown`;
+    }
+
+    Object.values(controls).forEach(el => el.addEventListener("input", render));
+    document.querySelector("#resetFilters").addEventListener("click", () => {
+      Object.values(controls).forEach(el => el.value = "");
+      sortKey = "score"; sortDirection = -1; render();
+    });
+    document.querySelectorAll("th button[data-sort]").forEach(btn => btn.addEventListener("click", () => {
+      const key = btn.dataset.sort;
+      if (sortKey === key) sortDirection *= -1;
+      else { sortKey = key; sortDirection = key === "name" || key === "origin" || key === "foliage" ? 1 : -1; }
+      render();
+    }));
+    render();
+  </script>
+</body>
+</html>
